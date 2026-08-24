@@ -1,0 +1,8 @@
+@model InternalNewsBoard.Models.AccountViewModel
+@{ ViewBag.Title = "Account settings"; }
+@Html.Partial("_AppChrome")
+<main class="page-wrap narrow-page">
+    @if (TempData["Notice"] != null) { <div class="notice" role="status"><span>✓</span> @TempData["Notice"]</div> }
+    <section class="page-heading"><div><h1>Account settings</h1><p>Manage how you receive Brunnerne Bulletin updates.</p></div></section>
+    @using (Html.BeginForm("Settings", "Account", FormMethod.Post, new { @class = "settings-card" })) { <p class="signed-in-label">Signed in as <strong>@Model.UserName</strong> · @Model.Role</p><label class="setting-check">@Html.CheckBoxFor(m => m.EmailNotifications)<span><strong>Email notifications</strong><small>Receive an email when a new Brunnerne dispatch is published.</small></span></label><label class="setting-check">@Html.CheckBoxFor(m => m.WeeklyDigest)<span><strong>Weekly digest</strong><small>Receive a weekly summary of published dispatches.</small></span></label><div class="form-actions"><a href="@Url.Action("Index")">Cancel</a><button class="primary-button" type="submit">Save settings</button></div> }
+</main>

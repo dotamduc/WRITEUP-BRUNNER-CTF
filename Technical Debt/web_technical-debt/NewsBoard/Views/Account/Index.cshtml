@@ -1,0 +1,7 @@
+@model InternalNewsBoard.Models.AccountViewModel
+@{ ViewBag.Title = "My account"; }
+@Html.Partial("_AppChrome")
+<main class="page-wrap narrow-page">
+    <section class="page-heading"><div><h1>My account</h1><p>Your authenticated Brunnerne Inc. profile.</p></div><a class="primary-button" href="@Url.Action("Settings")">Settings</a></section>
+    <section class="info-card account-card"><dl><dt>Signed in as</dt><dd>@Model.UserName</dd><dt>Newsboard role</dt><dd>@Model.Role</dd><dt>Email notifications</dt><dd>@(Model.EmailNotifications ? "Enabled" : "Disabled")</dd><dt>Weekly digest</dt><dd>@(Model.WeeklyDigest ? "Enabled" : "Disabled")</dd></dl>@using (Html.BeginForm("SignOut", "Account", FormMethod.Post)) { <button class="secondary-button" type="submit">Sign out</button> }</section>
+</main>

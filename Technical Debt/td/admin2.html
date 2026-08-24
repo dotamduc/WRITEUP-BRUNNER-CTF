@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>News administration Â· Brunnerne Inc.</title>
+    <link href="/Content/bootstrap.css" rel="stylesheet"/>
+<link href="/Content/Site.css" rel="stylesheet"/>
+<link href="/Content/App.css" rel="stylesheet"/>
+<link href="/Content/ImageLibrary.css" rel="stylesheet"/>
+
+    <script src="/Scripts/modernizr-2.8.3.js"></script>
+
+</head>
+<body>
+    
+
+
+<header class="ms-topbar">
+    <a class="tenant-mark" href="/"><span class="waffle">â¦</span><span class="northstar-logo">Brunnerne Inc.</span></a>
+<form action="/Home/Search" class="topbar-search" method="get" role="search"> <span>â</span><input name="q" type="search" placeholder="Search this site" aria-label="Search published news" /> </form>    <div class="topbar-actions">
+        <a href="/Account/Settings" title="Settings" aria-label="Settings">â</a>
+        <a href="/Home/Help" title="Help" aria-label="Help">?</a>
+        <a href="/Home/Notifications" title="Notifications" aria-label="Notifications">â§</a>
+        <a class="profile-circle" href="/Account" title="john.doe@brunnerne.local" aria-label="Open your account">JD</a>
+    </div>
+</header>
+<nav class="site-nav"><div class="site-nav-inner">
+    <a class="site-title" href="/"><span class="site-logo">B</span> The Office Bulletin</a>
+    <a class="" href="/">Home</a>
+    <a class="active" href="/News">News</a>
+    <a class="" href="/Home/Events">Events</a>
+    <a class="" href="/Home/Resources">Resources</a>
+ <a class="active" href="/News/Admin">Admin centre</a>     <span class="nav-spacer"></span><a class="role-badge" href="/Account">Admin</a>
+</div></nav>
+
+<main class="admin-wrap"><div class="page-heading"><div><h1>News administration</h1><p>Manage publishing status, featured stories and the image library.</p></div><a class="primary-button" href="/News/Create">ï¼ Add news post</a></div> <div class="notice" role="status">Image uploaded to the library.</div> <section class="info-card"><h2>Image library</h2><p>Images are stored in the newsboard database and served directly from it.</p><form action="/News/UploadImage" enctype="multipart/form-data" method="post"> <input type="text" name="name" maxlength="150" placeholder="Image name" required="required" /><input type="file" name="image" accept="image/jpeg,image/png,image/gif,image/webp" required="required" /><button class="primary-button" type="submit">Upload image</button> </form><div class="news-grid"> <article class="news-tile"><div class="tile-art" style="background-image:url(/News/Image/ace89cde-3e17-459f-86ac-b755339123c7);background-size:cover;background-position:center"></div><div class="tile-body"><form action="/News/RenameImage" class="inline-form" method="post"> <input type="hidden" name="Id" value="ace89cde-3e17-459f-86ac-b755339123c7" /><input type="text" name="Name" value="x" maxlength="150" required="required" /><button type="submit">Rename</button> </form><p>image/png Â· john.doe@brunnerne.local</p><form action="/News/DeleteImage/ace89cde-3e17-459f-86ac-b755339123c7" class="inline-form" method="post"> <button type="submit">Remove</button> </form></div></article> </div></section><div class="admin-table"><div class="admin-row admin-labels"><span>NEWS POST</span><span>AUTHOR</span><span>STATUS</span><span>ACTIONS</span></div><div class="admin-row"><div><strong>Draft: The great breakroom fork audit</strong><small>Office notices Â· 22 Aug 2026</small></div><span>Alex Morgan</span><span><i class="status-dot draft"></i>Draft</span><div class="admin-actions"><a href="/News/Edit/ec060b31-8ee6-40cd-8644-3d94c8cdd508">Edit</a><form action="/News/ToggleFeatured/ec060b31-8ee6-40cd-8644-3d94c8cdd508" class="inline-form" method="post"> <button>Feature</button> </form><form action="/News/SetStatus/ec060b31-8ee6-40cd-8644-3d94c8cdd508?status=Published" class="inline-form" method="post"> <button>Publish</button> </form><form action="/News/Delete/ec060b31-8ee6-40cd-8644-3d94c8cdd508" class="inline-form delete-form" method="post"> <button onclick="return confirm('Delete this news post?')">Delete</button> </form></div></div><div class="admin-row"><div><strong>Brunnerne Inc. welcomes a very rounded quarter</strong><small>Around Brunnerne Â· 21 Aug 2026</small></div><span>Maya Chen</span><span><i class="status-dot published"></i>Published</span><div class="admin-actions"><a href="/News/Edit/d1f0c4e9-bd07-4e1a-8bd7-9c434352af04">Edit</a><form action="/News/ToggleFeatured/d1f0c4e9-bd07-4e1a-8bd7-9c434352af04" class="inline-form" method="post"> <button>Unfeature</button> </form><form action="/News/SetStatus/d1f0c4e9-bd07-4e1a-8bd7-9c434352af04?status=Archived" class="inline-form" method="post"> <button>Archive</button> </form><form action="/News/Delete/d1f0c4e9-bd07-4e1a-8bd7-9c434352af04" class="inline-form delete-form" method="post"> <button onclick="return confirm('Delete this news post?')">Delete</button> </form></div></div><div class="admin-row"><div><strong>Learning week: sharp skills, softer landings</strong><small>Learning Â· 20 Aug 2026</small></div><span>Sarah Kim</span><span><i class="status-dot published"></i>Published</span><div class="admin-actions"><a href="/News/Edit/d8cda4e2-b35c-49bd-a9f1-da80cf8e4fc4">Edit</a><form action="/News/ToggleFeatured/d8cda4e2-b35c-49bd-a9f1-da80cf8e4fc4" class="inline-form" method="post"> <button>Feature</button> </form><form action="/News/SetStatus/d8cda4e2-b35c-49bd-a9f1-da80cf8e4fc4?status=Archived" class="inline-form" method="post"> <button>Archive</button> </form><form action="/News/Delete/d8cda4e2-b35c-49bd-a9f1-da80cf8e4fc4" class="inline-form delete-form" method="post"> <button onclick="return confirm('Delete this news post?')">Delete</button> </form></div></div><div class="admin-row"><div><strong>Meet the Office of Strategic Sprinkles</strong><small>Office lore Â· 19 Aug 2026</small></div><span>Sophie Williams</span><span><i class="status-dot published"></i>Published</span><div class="admin-actions"><a href="/News/Edit/9bc630e8-bc6f-4b84-bb3a-388c56ee2856">Edit</a><form action="/News/ToggleFeatured/9bc630e8-bc6f-4b84-bb3a-388c56ee2856" class="inline-form" method="post"> <button>Unfeature</button> </form><form action="/News/SetStatus/9bc630e8-bc6f-4b84-bb3a-388c56ee2856?status=Archived" class="inline-form" method="post"> <button>Archive</button> </form><form action="/News/Delete/9bc630e8-bc6f-4b84-bb3a-388c56ee2856" class="inline-form delete-form" method="post"> <button onclick="return confirm('Delete this news post?')">Delete</button> </form></div></div><div class="admin-row"><div><strong>A more flexible way to work together</strong><small>Ways of working Â· 17 Aug 2026</small></div><span>Ravi Lal</span><span><i class="status-dot published"></i>Published</span><div class="admin-actions"><a href="/News/Edit/b677fb01-0f02-4c99-bb53-b91f7ffdc54e">Edit</a><form action="/News/ToggleFeatured/b677fb01-0f02-4c99-bb53-b91f7ffdc54e" class="inline-form" method="post"> <button>Feature</button> </form><form action="/News/SetStatus/b677fb01-0f02-4c99-bb53-b91f7ffdc54e?status=Archived" class="inline-form" method="post"> <button>Archive</button> </form><form action="/News/Delete/b677fb01-0f02-4c99-bb53-b91f7ffdc54e" class="inline-form delete-form" method="post"> <button onclick="return confirm('Delete this news post?')">Delete</button> </form></div></div><div class="admin-row"><div><strong>Brunnerne Inc. receives the Golden Stapler</strong><small>Recognition Â· 16 Aug 2026</small></div><span>People team</span><span><i class="status-dot published"></i>Published</span><div class="admin-actions"><a href="/News/Edit/020c64fd-072f-43e6-9c76-f07494cb46f4">Edit</a><form action="/News/ToggleFeatured/020c64fd-072f-43e6-9c76-f07494cb46f4" class="inline-form" method="post"> <button>Unfeature</button> </form><form action="/News/SetStatus/020c64fd-072f-43e6-9c76-f07494cb46f4?status=Archived" class="inline-form" method="post"> <button>Archive</button> </form><form action="/News/Delete/020c64fd-072f-43e6-9c76-f07494cb46f4" class="inline-form delete-form" method="post"> <button onclick="return confirm('Delete this news post?')">Delete</button> </form></div></div></div></main>
+
+    <script src="/Scripts/jquery-3.4.1.js"></script>
+
+    <script src="/Scripts/bootstrap.js"></script>
+
+    
+</body>
+</html>

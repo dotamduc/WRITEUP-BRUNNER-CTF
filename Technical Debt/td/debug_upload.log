@@ -1,0 +1,6 @@
+[*] POST wresult: 302
+[*] /News/Admin: 200
+[*] UploadImage: 500 | CT: text/html
+[YSOD H1]: <h1>Error.</h1>
+[TITLE]:  Â· Brunnerne Inc.
+[BODY HEAD]: <!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8" /> <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <title> Â· Brunnerne Inc.</title> <link href="/Content/bootstrap.css" rel="stylesheet"/> <link href="/Content/Site.css" rel="stylesheet"/> <link href="/Content/App.css" rel="stylesheet"/> <link href="/Content/ImageLibrary.css" rel="stylesheet"/> <script src="/Scripts/modernizr-2.8.3.js"></script> </head> <body> <!DOCTYPE html> <html> <head> <meta name="viewpor

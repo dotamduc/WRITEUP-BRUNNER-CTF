@@ -1,0 +1,27 @@
+services:
+  adfs-mock:
+    build: ./adfs_mock
+    ports:
+      - "8081:8081"
+    environment:
+      ADFS_PUBLIC_URL: http://localhost:8081
+      ADFS_AUDIENCE: http://localhost
+
+  mariadb:
+    image: mariadb:10.5
+    environment:
+      MARIADB_DATABASE: newsboard
+      MARIADB_USER: newsboard
+      MARIADB_PASSWORD: newsboard-dev-password
+      MARIADB_ROOT_PASSWORD: root-dev-password
+
+  web:
+    build: .
+    ports:
+      - "80:8080"
+    environment:
+      ADFS_AUDIENCE: http://localhost
+      ADFS_PUBLIC_URL: http://localhost:8081
+    depends_on:
+      - adfs-mock
+      - mariadb

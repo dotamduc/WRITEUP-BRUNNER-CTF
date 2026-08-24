@@ -1,0 +1,29 @@
+@using InternalNewsBoard.Models
+@{
+    var identityName = User.Identity.Name ?? string.Empty;
+    var initials = string.Concat(identityName.Split(new[] { ' ', '.', '@' }, System.StringSplitOptions.RemoveEmptyEntries).Take(2).Select(x => x.Substring(0, 1).ToUpperInvariant()));
+    if (string.IsNullOrWhiteSpace(initials)) { initials = "U"; }
+    var role = NewsBoardRoles.Resolve(User);
+    var controller = ViewContext.RouteData.Values["controller"] as string ?? string.Empty;
+    var action = ViewContext.RouteData.Values["action"] as string ?? string.Empty;
+}
+<header class="ms-topbar">
+    <a class="tenant-mark" href="@Url.Action("Index", "Home")"><span class="waffle">▦</span><span class="northstar-logo">Brunnerne Inc.</span></a>
+    @using (Html.BeginForm("Search", "Home", FormMethod.Get, new { @class = "topbar-search", role = "search" }))
+    { <span>⌕</span><input name="q" type="search" placeholder="Search this site" aria-label="Search published news" /> }
+    <div class="topbar-actions">
+        <a href="@Url.Action("Settings", "Account")" title="Settings" aria-label="Settings">⚙</a>
+        <a href="@Url.Action("Help", "Home")" title="Help" aria-label="Help">?</a>
+        <a href="@Url.Action("Notifications", "Home")" title="Notifications" aria-label="Notifications">♧</a>
+        <a class="profile-circle" href="@Url.Action("Index", "Account")" title="@identityName" aria-label="Open your account">@initials</a>
+    </div>
+</header>
+<nav class="site-nav"><div class="site-nav-inner">
+    <a class="site-title" href="@Url.Action("Index", "Home")"><span class="site-logo">B</span> The Office Bulletin</a>
+    <a class="@(controller == "Home" && action == "Index" ? "active" : "")" href="@Url.Action("Index", "Home")">Home</a>
+    <a class="@(controller == "News" ? "active" : "")" href="@Url.Action("Index", "News")">News</a>
+    <a class="@(action == "Events" ? "active" : "")" href="@Url.Action("Events", "Home")">Events</a>
+    <a class="@(action == "Resources" ? "active" : "")" href="@Url.Action("Resources", "Home")">Resources</a>
+    @if (role == NewsBoardRoles.Admin) { <a class="@(action == "Admin" ? "active" : "")" href="@Url.Action("Admin", "News")">Admin centre</a> }
+    <span class="nav-spacer"></span><a class="role-badge" href="@Url.Action("Index", "Account")">@role</a>
+</div></nav>

@@ -1,0 +1,23 @@
+<ns0:RequestSecurityTokenResponse xmlns:ns0="http://schemas.xmlsoap.org/ws/2005/02/trust"><ns0:RequestedSecurityToken><ns0:Assertion xmlns:ns0="urn:oasis:names:tc:SAML:1.0:assertion" MajorVersion="1" MinorVersion="1" AssertionID="_1384436b058b46fdbf73477c0c9804ee" Issuer="https://adfs-technical-debt-a5c23b341b7bcd8e-global.challs.brunnerne.xyz/adfs/services/trust" IssueInstant="2026-08-21T23:34:21Z"><ds:Signature xmlns:ds="http://www.w3.org/2000/09/xmldsig#"><ds:SignedInfo><ds:CanonicalizationMethod Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#"/><ds:SignatureMethod Algorithm="http://www.w3.org/2001/04/xmldsig-more#rsa-sha256"/><ds:Reference URI="#_1384436b058b46fdbf73477c0c9804ee"><ds:Transforms><ds:Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature"/><ds:Transform Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#"/></ds:Transforms><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/><ds:DigestValue>L2ygVNvdJeLma5P9fWcLD8jhHIGWHJI5RMbrQnZv9GU=</ds:DigestValue></ds:Reference></ds:SignedInfo><ds:SignatureValue>gKotpMr3CI4YwbAJZ7ISlvxHcxg0G7Wb16Vo1CiQEF8FQ6luZVIeKGt8LIuVsRvR
+WoHQSikpb+e8UCPxyZkukfypTeC6T9+6MS2jdmCtgVePbcaAAqeDGnKKds5o4zwr
+o250WtdK2wXb7A2n7u8x5StPbZ8msXd4DdkyerEouWZ5zgWUWUZqoc4N20CJQuH7
+ifXcuSoJXvNFFPV9WRwq+hcZHBkUyoRCO/CV6JLJ6gWkm9QwaKDnApi4/SNPlrGN
+5ezf43JcMY6Z1XwglYnb8gkesIKPg8UgufUrfj0pJEIS9AQyDrzPxZR5JhiilPRs
+0E72G0rSdYHKFqutDJVFew==</ds:SignatureValue><ds:KeyInfo><ds:X509Data><ds:X509Certificate>MIIDCTCCAfGgAwIBAgIUMUjKXnpncvq6HmpC7/QxB27ZE54wDQYJKoZIhvcNAQEL
+BQAwFDESMBAGA1UEAwwJYWRmcy1tb2NrMB4XDTI2MDgyMTIyNDkxNloXDTI2MDgy
+MjIyNDkxNlowFDESMBAGA1UEAwwJYWRmcy1tb2NrMIIBIjANBgkqhkiG9w0BAQEF
+AAOCAQ8AMIIBCgKCAQEAqhF/+20HkRK5Zgts9f1MwYR1eVW3d8EFxxSh2o3uJoD/
+2EoKSFXQ4VVHuwHYd21ixLd9vrCy580KQ/IxL5wOqHmzC5LBtid/fwoqpRAnacp2
+X6udoA0C78eXXciXPVPvvB5VfzXuRrK37tDtbI17nFxCTjN+NO2rwkwphIr1OQlT
+AsP4dx4TYEZV+WtohI+y/GjSpVcMO1uEx4vfVy2ojSF7fm1OqqnVT7cFzg98FU+P
+IN0SQlz1Blgl4/pRxKYUGPG5wWxJXFyoyOxM5Y8WyffdDtLnK4/4f0BW+xjakkHD
+O84ju0/inRj34eVrYAFb1f2el/YMEFcMCNoenNNlJwIDAQABo1MwUTAdBgNVHQ4E
+FgQUFKaYrNQ+3UVt2k3Nh09vGg4l/V0wHwYDVR0jBBgwFoAUFKaYrNQ+3UVt2k3N
+h09vGg4l/V0wDwYDVR0TAQH/BAUwAwEB/zANBgkqhkiG9w0BAQsFAAOCAQEALCNg
+8e3qyokAZhWi12c5SfHfDM4pY+Z8pacBEDwyGltP/3AoZhimxs/Xh1qhxvG65D7J
+31dHrP8JlGdfPSi+2QF4HyZMFmYf1FNsylMBG6Hl0IdR/nmjlGLd+H/2tT7Upb/q
+IVPk1uSbP18uCy3CXctEMs/aPIQaanHROZlDTjfnZ0L9dNrbLCUqJx2gcIdPpSxX
+a0cUbKgOB68mRxdisHlFjp92az52pnxTRYRExsuOCSlfO/NPPyM+7qHjC0pi4fEd
+0ncb3fuB4SEPeKnA7nNMXRNu7Jy3nA1NJRIZlIwRDERgzm0EDZGBc1+VYOyykRVM
+6d6UYpRPlcFMwM26yA==
+</ds:X509Certificate></ds:X509Data></ds:KeyInfo></ds:Signature><ns0:Conditions NotBefore="2026-08-21T23:33:21Z" NotOnOrAfter="2026-08-21T23:39:21Z"><ns0:AudienceRestrictionCondition><ns0:Audience>https://web-technical-debt-a5c23b341b7bcd8e-global.challs.brunnerne.xyz</ns0:Audience></ns0:AudienceRestrictionCondition></ns0:Conditions><ns0:AuthenticationStatement AuthenticationMethod="urn:oasis:names:tc:SAML:1.0:am:password" AuthenticationInstant="2026-08-21T23:34:21Z"><ns0:Subject><ns0:NameIdentifier Format="urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified">john.doe@brunnerne.local</ns0:NameIdentifier><ns0:SubjectConfirmation><ns0:ConfirmationMethod>urn:oasis:names:tc:SAML:1.0:cm:bearer</ns0:ConfirmationMethod></ns0:SubjectConfirmation></ns0:Subject></ns0:AuthenticationStatement><ns0:AttributeStatement><ns0:Subject><ns0:NameIdentifier Format="urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified">john.doe@brunnerne.local</ns0:NameIdentifier><ns0:SubjectConfirmation><ns0:ConfirmationMethod>urn:oasis:names:tc:SAML:1.0:cm:bearer</ns0:ConfirmationMethod></ns0:SubjectConfirmation></ns0:Subject><ns0:Attribute AttributeName="name" AttributeNamespace="http://schemas.xmlsoap.org/ws/2005/05/identity/claims"><ns0:AttributeValue>john.doe@brunnerne.local</ns0:AttributeValue></ns0:Attribute><ns0:Attribute AttributeName="http://schemas.microsoft.com/ws/2008/06/identity/claims/groups" AttributeNamespace="http://schemas.xmlsoap.org/ws/2005/05/identity/claims"><ns0:AttributeValue>NewsBoard-Users</ns0:AttributeValue></ns0:Attribute></ns0:AttributeStatement></ns0:Assertion></ns0:RequestedSecurityToken><ns0:TokenType>urn:oasis:names:tc:SAML:1.0:assertion</ns0:TokenType><ns0:Lifetime><ns0:Created>2026-08-21T23:34:21Z</ns0:Created><ns0:Expires>2026-08-21T23:39:21Z</ns0:Expires></ns0:Lifetime></ns0:RequestSecurityTokenResponse>

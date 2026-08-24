@@ -1,0 +1,7 @@
+@model InternalNewsBoard.Models.InformationPageViewModel
+@{ ViewBag.Title = Model.Heading; }
+@Html.Partial("_AppChrome")
+<main class="page-wrap narrow-page">
+    <section class="page-heading"><div><h1>@Model.Heading</h1><p>@Model.Intro</p></div></section>
+    <section class="info-card"><ul>@foreach (var item in Model.Items) { <li>@item</li> }</ul></section>
+</main>

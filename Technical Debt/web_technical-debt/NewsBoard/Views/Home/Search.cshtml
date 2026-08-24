@@ -1,0 +1,8 @@
+@model InternalNewsBoard.Models.SearchResultsViewModel
+@{ ViewBag.Title = "Search"; }
+@Html.Partial("_AppChrome")
+<main class="page-wrap">
+    <section class="page-heading"><div><h1>Search</h1><p>@(string.IsNullOrWhiteSpace(Model.Query) ? "Enter a term to search published news." : "Results for “" + Model.Query + "”.")</p></div></section>
+    @if (!string.IsNullOrWhiteSpace(Model.Query) && Model.Posts.Count == 0) { <div class="empty-state"><h2>No news found</h2><p>Try a different keyword, category or author.</p></div> }
+    <section class="news-grid full-news-grid">@foreach (var post in Model.Posts) { <article class="news-tile"><div class="tile-art art-@post.Image"><span>@post.Category</span></div><div class="tile-body"><p class="tile-meta">@post.PublishedOn.Value.ToString("d MMM yyyy") · @post.Author</p><h3>@post.Title</h3><p class="tile-summary">@post.Summary</p><a class="read-more" href="@Url.Action("Details", "News", new { id = post.Id })">Read more <span>→</span></a></div></article> }</section>
+</main>

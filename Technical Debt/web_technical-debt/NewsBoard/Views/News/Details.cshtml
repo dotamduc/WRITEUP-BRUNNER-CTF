@@ -1,0 +1,10 @@
+@model InternalNewsBoard.Models.NewsPost
+@{ ViewBag.Title = Model.Title; }
+@Html.Partial("_AppChrome")
+<main class="article-wrap">
+    <a class="back-link" href="@Url.Action("Index", "News")">← Back to all news</a>
+    <article class="article-card">
+        <div class="article-art @(Model.UploadedImageId.HasValue ? "" : "art-" + Model.Image)" style="@(Model.UploadedImageId.HasValue ? "background-image:url(" + Url.Action("Image", "News", new { id = Model.UploadedImageId }) + ");background-size:cover;background-position:center" : "")"><span>@Model.Category</span></div>
+        <div class="article-body"><p class="article-meta">@Model.Author · @Model.PublishedOn.Value.ToString("d MMMM yyyy")</p><h1>@Model.Title</h1><p class="article-lead">@Model.Summary</p><p>This dispatch has been published by the Brunnerne Inc. office communications team. For questions, feedback or unexplained crumbs, contact the author or open the Help page.</p></div>
+    </article>
+</main>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<EntityDescriptor entityID="https://adfs-technical-debt-a5c23b341b7bcd8e-global.challs.brunnerne.xyz/adfs/services/trust" xmlns="urn:oasis:names:tc:SAML:2.0:metadata"
+ xmlns:fed="http://docs.oasis-open.org/wsfed/federation/200706"
+ xmlns:wsa="http://www.w3.org/2005/08/addressing"
+ xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+ xmlns:ds="http://www.w3.org/2000/09/xmldsig#">
+  <RoleDescriptor xsi:type="fed:SecurityTokenServiceType" protocolSupportEnumeration="http://docs.oasis-open.org/wsfed/federation/200706">
+    <KeyDescriptor use="signing"><ds:KeyInfo><ds:X509Data><ds:X509Certificate>MIIDCTCCAfGgAwIBAgIUMUjKXnpncvq6HmpC7/QxB27ZE54wDQYJKoZIhvcNAQELBQAwFDESMBAGA1UEAwwJYWRmcy1tb2NrMB4XDTI2MDgyMTIyNDkxNloXDTI2MDgyMjIyNDkxNlowFDESMBAGA1UEAwwJYWRmcy1tb2NrMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqhF/+20HkRK5Zgts9f1MwYR1eVW3d8EFxxSh2o3uJoD/2EoKSFXQ4VVHuwHYd21ixLd9vrCy580KQ/IxL5wOqHmzC5LBtid/fwoqpRAnacp2X6udoA0C78eXXciXPVPvvB5VfzXuRrK37tDtbI17nFxCTjN+NO2rwkwphIr1OQlTAsP4dx4TYEZV+WtohI+y/GjSpVcMO1uEx4vfVy2ojSF7fm1OqqnVT7cFzg98FU+PIN0SQlz1Blgl4/pRxKYUGPG5wWxJXFyoyOxM5Y8WyffdDtLnK4/4f0BW+xjakkHDO84ju0/inRj34eVrYAFb1f2el/YMEFcMCNoenNNlJwIDAQABo1MwUTAdBgNVHQ4EFgQUFKaYrNQ+3UVt2k3Nh09vGg4l/V0wHwYDVR0jBBgwFoAUFKaYrNQ+3UVt2k3Nh09vGg4l/V0wDwYDVR0TAQH/BAUwAwEB/zANBgkqhkiG9w0BAQsFAAOCAQEALCNg8e3qyokAZhWi12c5SfHfDM4pY+Z8pacBEDwyGltP/3AoZhimxs/Xh1qhxvG65D7J31dHrP8JlGdfPSi+2QF4HyZMFmYf1FNsylMBG6Hl0IdR/nmjlGLd+H/2tT7Upb/qIVPk1uSbP18uCy3CXctEMs/aPIQaanHROZlDTjfnZ0L9dNrbLCUqJx2gcIdPpSxXa0cUbKgOB68mRxdisHlFjp92az52pnxTRYRExsuOCSlfO/NPPyM+7qHjC0pi4fEd0ncb3fuB4SEPeKnA7nNMXRNu7Jy3nA1NJRIZlIwRDERgzm0EDZGBc1+VYOyykRVM6d6UYpRPlcFMwM26yA==</ds:X509Certificate></ds:X509Data></ds:KeyInfo></KeyDescriptor>
+    <fed:PassiveRequestorEndpoint><wsa:EndpointReference><wsa:Address>https://adfs-technical-debt-a5c23b341b7bcd8e-global.challs.brunnerne.xyz/adfs/ls/</wsa:Address></wsa:EndpointReference></fed:PassiveRequestorEndpoint>
+  </RoleDescriptor>
+</EntityDescriptor>

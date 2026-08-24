@@ -1,0 +1,12 @@
+[+] wtrealm: https://web-technical-debt-a5c23b341b7bcd8e-global.challs.brunnerne.xyz
+[+] wctx ok, len: 165
+[+] fresh wresult, len: 4385
+[*] app POST status: 302
+[*] Location: /
+[*] Set-Cookie: .AspNet.Cookies=m6FO_H92EJq_rna2zSwkrR_lAsuiO6M1PqIbuxToKk9ax9WmvwcsNcjvtKC6DUB7FvMR9sN8qnhcXAvgj-SKl-J0OTtjnNMndMDTYtrgYcWLdP17w9-C2X7ymxx9sQ_fLc18xcnY8ofF0xx-qQAQCozWSgK65-EO7OuWjqkaeTZoYvpGqNyBe9jr
+    cookie: ASP.NET_SessionId = 24FDC9AC57F93C796223AAC1 domain: web-technical-debt-a5c23b341b7bcd8e-global.challs.brunnerne.xyz
+    cookie: .AspNet.Cookies = m6FO_H92EJq_rna2zSwkrR_lAsuiO6M1PqIbuxTo domain: web-technical-debt-a5c23b341b7bcd8e-global.challs.brunnerne.xyz
+[*] after redirect: 200 len: 6222
+[*] logged in as: ['john.doe@brunnerne.local']
+[*] /News/Admin as john.doe: 403 (expect 403)
+[*] /Account: 200 len: 2384

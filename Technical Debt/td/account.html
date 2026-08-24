@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My account Â· Brunnerne Inc.</title>
+    <link href="/Content/bootstrap.css" rel="stylesheet"/>
+<link href="/Content/Site.css" rel="stylesheet"/>
+<link href="/Content/App.css" rel="stylesheet"/>
+<link href="/Content/ImageLibrary.css" rel="stylesheet"/>
+
+    <script src="/Scripts/modernizr-2.8.3.js"></script>
+
+</head>
+<body>
+    
+
+
+<header class="ms-topbar">
+    <a class="tenant-mark" href="/"><span class="waffle">â¦</span><span class="northstar-logo">Brunnerne Inc.</span></a>
+<form action="/Home/Search" class="topbar-search" method="get" role="search"> <span>â</span><input name="q" type="search" placeholder="Search this site" aria-label="Search published news" /> </form>    <div class="topbar-actions">
+        <a href="/Account/Settings" title="Settings" aria-label="Settings">â</a>
+        <a href="/Home/Help" title="Help" aria-label="Help">?</a>
+        <a href="/Home/Notifications" title="Notifications" aria-label="Notifications">â§</a>
+        <a class="profile-circle" href="/Account" title="john.doe@brunnerne.local" aria-label="Open your account">JD</a>
+    </div>
+</header>
+<nav class="site-nav"><div class="site-nav-inner">
+    <a class="site-title" href="/"><span class="site-logo">B</span> The Office Bulletin</a>
+    <a class="" href="/">Home</a>
+    <a class="" href="/News">News</a>
+    <a class="" href="/Home/Events">Events</a>
+    <a class="" href="/Home/Resources">Resources</a>
+    <span class="nav-spacer"></span><a class="role-badge" href="/Account">User</a>
+</div></nav>
+
+<main class="page-wrap narrow-page">
+    <section class="page-heading"><div><h1>My account</h1><p>Your authenticated Brunnerne Inc. profile.</p></div><a class="primary-button" href="/Account/Settings">Settings</a></section>
+    <section class="info-card account-card"><dl><dt>Signed in as</dt><dd>john.doe@brunnerne.local</dd><dt>Newsboard role</dt><dd>User</dd><dt>Email notifications</dt><dd>Enabled</dd><dt>Weekly digest</dt><dd>Enabled</dd></dl><form action="/Account/SignOut" method="post"> <button class="secondary-button" type="submit">Sign out</button> </form></section>
+</main>
+
+    <script src="/Scripts/jquery-3.4.1.js"></script>
+
+    <script src="/Scripts/bootstrap.js"></script>
+
+    
+</body>
+</html>

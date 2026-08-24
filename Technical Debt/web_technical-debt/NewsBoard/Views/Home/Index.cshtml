@@ -1,0 +1,37 @@
+﻿@model InternalNewsBoard.Models.NewsboardHomeViewModel
+@{
+    ViewBag.Title = "News";
+    var lead = Model.Featured.Count > 0 ? Model.Featured[0] : null;
+}
+@Html.Partial("_AppChrome")
+
+<main class="page-wrap">
+    @if (TempData["Notice"] != null) { <div class="notice" role="status"><span>✓</span> @TempData["Notice"]</div> }
+    <section class="page-heading"><div><h1>News</h1><p>Dispatches, updates and minor mysteries from across Brunnerne Inc.</p></div>@if (Model.CanEdit) { <a class="primary-button" href="@Url.Action("Create", "News")"><span>＋</span> Add dispatch</a> }</section>
+
+    @if (lead != null) {
+        <section class="hero-news" aria-label="Featured news">
+            <a class="hero-story @(lead.UploadedImageId.HasValue ? "" : "art-" + lead.Image)" style="@(lead.UploadedImageId.HasValue ? "background-image:url(" + Url.Action("Image", "News", new { id = lead.UploadedImageId }) + ");background-size:cover;background-position:center" : "")" href="@Url.Action("Details", "News", new { id = lead.Id })"><div class="hero-content"><span class="news-label">@lead.Category</span><h2>@lead.Title</h2><p>@lead.Summary</p><span class="story-byline">@lead.Author · @lead.PublishedOn.Value.ToString("d MMMM yyyy")</span></div></a>
+            <div class="hero-side">
+                @foreach (var post in Model.Featured.Skip(1)) { <a class="compact-story" href="@Url.Action("Details", "News", new { id = post.Id })"><div class="compact-art @(post.UploadedImageId.HasValue ? "" : "art-" + post.Image)" style="@(post.UploadedImageId.HasValue ? "background-image:url(" + Url.Action("Image", "News", new { id = post.UploadedImageId }) + ");background-size:cover;background-position:center" : "")"></div><div><span class="category-link">@post.Category</span><h3>@post.Title</h3><p>@post.PublishedOn.Value.ToString("d MMM yyyy")</p></div></a> }
+                <a class="view-all-link" href="@Url.Action("Index", "News")">See all news <span>→</span></a>
+            </div>
+        </section>
+    }
+
+    <div class="content-layout" id="news">
+        <section class="news-area"><div class="section-title"><h2>Latest news</h2><div><button class="view-toggle selected" data-view="grid">▦</button><button class="view-toggle" data-view="list">☷</button></div></div><div class="news-grid" id="newsGrid">
+            @foreach (var post in Model.Posts) {
+                <article class="news-tile"><div class="tile-art @(post.UploadedImageId.HasValue ? "" : "art-" + post.Image)" style="@(post.UploadedImageId.HasValue ? "background-image:url(" + Url.Action("Image", "News", new { id = post.UploadedImageId }) + ");background-size:cover;background-position:center" : "")"><span>@post.Category</span></div><div class="tile-body"><p class="tile-meta">@post.PublishedOn.Value.ToString("d MMM yyyy") · @post.Author</p><h3>@post.Title</h3><p>@post.Summary</p><a href="@Url.Action("Details", "News", new { id = post.Id })" class="read-more">Read more <span>→</span></a></div></article>
+            }
+        </div></section>
+        <aside class="right-column">
+            <section class="side-block" id="events"><div class="side-heading"><h2>Upcoming events</h2><a href="@Url.Action("Events", "Home")">See all</a></div><div class="event-item"><div class="event-date"><b>21</b><span>MAR</span></div><div><h3>All-hands: a layered agenda</h3><p>10:00–11:00 · Live event</p></div></div><div class="event-item"><div class="event-date purple"><b>28</b><span>MAR</span></div><div><h3>Design community meetup</h3><p>14:30–15:30 · The Atrium</p></div></div><div class="event-item"><div class="event-date green"><b>03</b><span>APR</span></div><div><h3>The ceremonial third coffee</h3><p>All day · Brunnerne-wide</p></div></div></section>
+            <section class="side-block resources" id="resources"><div class="side-heading"><h2>Quick links</h2></div><a href="@Url.Action("Resources", "Home")"><i class="link-icon blue">⌂</i>People directory <b>›</b></a><a href="@Url.Action("Resources", "Home")"><i class="link-icon plum">◉</i>IT service desk <b>›</b></a><a href="@Url.Action("Resources", "Home")"><i class="link-icon orange">▣</i>Brand centre <b>›</b></a><a href="@Url.Action("Resources", "Home")"><i class="link-icon green">◇</i>Learning hub <b>›</b></a></section>
+            @if (Model.CanEdit) { <section class="draft-panel"><span class="draft-icon">✎</span><div><strong>@Model.DraftCount draft@(Model.DraftCount == 1 ? "" : "s")</strong><p>Continue where you left off.</p></div><a href="@Url.Action("Create", "News")">Manage</a></section> }
+        </aside>
+    </div>
+</main>
+<footer class="footer"><div>Brunnerne Inc. · The Office Bulletin</div><div><a href="@Url.Action("Privacy", "Home")">Privacy</a><a href="@Url.Action("Accessibility", "Home")">Accessibility</a><a href="@Url.Action("Help", "Home")">Help</a></div></footer>
+
+@section scripts {<script>document.querySelectorAll('.view-toggle').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.view-toggle').forEach(function(x){x.classList.remove('selected')});b.classList.add('selected');document.getElementById('newsGrid').classList.toggle('list-view',b.dataset.view==='list')})})</script>}

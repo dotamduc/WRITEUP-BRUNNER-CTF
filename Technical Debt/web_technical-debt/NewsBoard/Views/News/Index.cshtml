@@ -1,0 +1,11 @@
+@model IList<InternalNewsBoard.Models.NewsPost>
+@{ ViewBag.Title = "All news"; }
+@Html.Partial("_AppChrome")
+<main class="page-wrap">
+    <section class="page-heading"><div><h1>All dispatches</h1><p>Published notes from across Brunnerne Inc.</p></div></section>
+    <section class="news-grid full-news-grid">
+    @foreach (var post in Model) {
+        <article class="news-tile"><div class="tile-art @(post.UploadedImageId.HasValue ? "" : "art-" + post.Image)" style="@(post.UploadedImageId.HasValue ? "background-image:url(" + Url.Action("Image", new { id = post.UploadedImageId }) + ");background-size:cover;background-position:center" : "")"><span>@post.Category</span></div><div class="tile-body"><p class="tile-meta">@post.PublishedOn.Value.ToString("d MMM yyyy") · @post.Author</p><h3>@post.Title</h3><p class="tile-summary">@post.Summary</p><a class="read-more" href="@Url.Action("Details", new { id = post.Id })">Read more <span>→</span></a></div></article>
+    }
+    </section>
+</main>

@@ -1,0 +1,11 @@
+[+] wctx ok, wtrealm: https://web-technical-debt-a5c23b341b7bcd8e-global.challs.brunnerne.xyz
+[+] fresh wresult: 4385 chars
+[*] issuer: https://adfs-technical-debt-a5c23b341b7bcd8e-global.challs.brunnerne.xyz/adfs/services/trust
+[+] evil wresult: 6328 bytes
+[*] POST wresult: 302 | Location: /
+[+] XSW OK — admin cookie
+[*] home: 200 len: 6507
+[*] /News/Admin: 200
+[*] UploadImage: 500 -> -
+[+] image guids: []
+[-] no guid
