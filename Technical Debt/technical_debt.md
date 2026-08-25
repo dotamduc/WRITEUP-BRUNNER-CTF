@@ -26,9 +26,9 @@
 ```
 
 **Ba bug chaining:**
-1. **XSW (XML Signature Wrapping)** trong custom `AdfsSignatureValidator` — verify chữ ký trên assertion A, đọc claims từ assertion B (Critical)
-2. **Mass assignment không validate** trong `RenameImage` — bind trực tiếp `Content` (byte[]) từ form (High)
-3. **BinaryFormatter.Deserialize trên endpoint public** `GET /News/Image/{id}` — RCE không cần auth (Critical)
+1. **XSW (XML Signature Wrapping)** trong custom `AdfsSignatureValidator` verify chữ ký trên assertion A, đọc claims từ assertion B (Critical)
+2. **Mass assignment không validate** trong `RenameImage` bind trực tiếp `Content` (byte[]) từ form (High)
+3. **BinaryFormatter.Deserialize trên endpoint public** `GET /News/Image/{id}` RCE không cần auth (Critical)
 
 **Enablers:** container chạy root · xsp4 webroot = `/app` (flag copy vào webroot = static file) · flag tên random `/flag_<rand>.txt` → buộc phải RCE · cookie 8h sliding + lifetime theo evil token.
 
